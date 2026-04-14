@@ -217,6 +217,35 @@ def payment_confirm():
         "transaction_id": f"TXN{booking_id}{random.randint(1000, 9999)}"
     }), 200
 
+# Enhanced payment confirmation with discount
+@app.route('/enhanced_payment_confirm', methods=['POST'])
+def enhanced_payment_confirm():
+    data = request.get_json()
+    booking_id = data.get("booking_id")
+    payment_method = data.get("payment_method")
+    discount_code = data.get("discount_code")
+
+    booking = next((b for b in bookings if b["id"] == booking_id), None)
+
+    if not booking:
+        return jsonify({"error": "Booking not found"}), 404
+
+    discount = 0
+    if discount_code == "SAVE10":
+        discount = 0.1 * booking["total_cost"]
+
+    booking["payment_status"] = "confirmed"
+    booking["payment_method"] = payment_method
+    booking["payment_time"] = datetime.now().isoformat()
+    booking["discount"] = discount
+    booking["final_cost"] = booking["total_cost"] - discount
+
+    return jsonify({
+        "message": "Payment confirmed with discount applied",
+        "booking": booking,
+        "transaction_id": f"TXN{booking_id}{random.randint(1000, 9999)}"
+    }), 200
+
 # Get analytics data
 @app.route('/analytics', methods=['GET'])
 def get_analytics():
@@ -240,6 +269,20 @@ def get_analytics():
         "demand_zones": demand_zones,
         "total_capacity": sum(p["capacity"] for p in parkings),
         "total_occupied": sum(p["capacity"] - p["available_slots"] for p in parkings)
+    }), 200
+
+# Added business-oriented analytics
+@app.route('/business_analytics', methods=['GET'])
+def business_analytics():
+    total_revenue = sum(b.get("total_cost", 0) for b in bookings)
+    confirmed_bookings = len([b for b in bookings if b.get("payment_status") == "confirmed"])
+    total_customers = len(set(b.get("id") for b in bookings))
+
+    return jsonify({
+        "total_revenue": total_revenue,
+        "confirmed_bookings": confirmed_bookings,
+        "total_customers": total_customers,
+        "average_revenue_per_customer": total_revenue / total_customers if total_customers > 0 else 0
     }), 200
 
 if __name__ == '__main__':

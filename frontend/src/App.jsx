@@ -3,6 +3,7 @@ import FindParking from "./pages/FindParking";
 import ListParking from "./pages/ListParking";
 import Analytics from "./pages/Analytics";
 import BookingHistory from "./pages/BookingHistory";
+import Pricing from "./pages/Pricing";
 import "./index.css";
 
 function App() {
@@ -58,6 +59,14 @@ function App() {
                   Analytics
                   <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-indigo-600 group-hover:w-full transition-all duration-300"></span>
                 </Link>
+
+                <Link 
+                  to="/pricing" 
+                  className="relative text-gray-700 hover:text-blue-600 font-medium transition group"
+                >
+                  Pricing
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-indigo-600 group-hover:w-full transition-all duration-300"></span>
+                </Link>
               </div>
 
               {/* Mobile Menu Button */}
@@ -76,6 +85,7 @@ function App() {
           <Route path="/list" element={<ListParking />} />
           <Route path="/bookings" element={<BookingHistory />} />
           <Route path="/analytics" element={<Analytics />} />
+          <Route path="/pricing" element={<Pricing />} />
         </Routes>
 
         {/* Footer */}

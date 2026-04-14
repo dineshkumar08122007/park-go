@@ -408,4 +408,4 @@ Reduce congestion and optimize parking utilization
 
 # 16. Conclusion
 
-ParkGO demonstrates how technology can transform unused private parking spaces into a shared urban resource. By combining real-time booking, smart analytics, and location-based services, the platform contributes toward the development of smarter and more efficient urban mobility systems.
+ParkGO demonstrates how technology can transform unused private parking spaces into a shared urban resource. By combining real-time booking, smart analytics, and location-based services, the platform contributes toward the development of smarter and more efficient urban mobility
